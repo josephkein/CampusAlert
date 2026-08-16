@@ -1,58 +1,437 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# 🚨 CampusAlert
 
-## About Laravel
+### Real-time incident reporting and response management
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=for-the-badge\&logo=laravel\&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.4-777BB4?style=for-the-badge\&logo=php\&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge\&logo=javascript\&logoColor=black)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge\&logo=tailwindcss\&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Realtime-FFCA28?style=for-the-badge\&logo=firebase\&logoColor=black)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge\&logo=sqlite\&logoColor=white)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+**CampusAlert** is a real-time incident reporting and response platform designed to make reporting issues faster, clearer, and easier to coordinate.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+</div>
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## ✨ Overview
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+CampusAlert allows users to quickly submit incident reports while authorized responders receive and manage those reports through a dedicated dashboard.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+The system focuses on a simple response workflow:
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+Report
+   ↓
+Accept
+   ↓
+Respond
+   ↓
+Resolve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Incidents can include important information such as their category, location, description, reporter details, and optional photo evidence.
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🚀 Features
 
-## Code of Conduct
+* Public incident reporting
+* No account required for reporters
+* Incident category selection
+* Location and incident description
+* Optional image upload
+* Real-time incident notifications
+* Secure responder authentication
+* Responder dashboard
+* Active incident monitoring
+* Accept incident reports
+* Start response workflow
+* Resolve incidents
+* Resolution notes
+* Incident status tracking
+* Incident history
+* AJAX-powered interactions
+* Real-time updates with Firebase
+* Responsive user interface
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## 🔄 Incident Workflow
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 1. Reported
 
-## License
+A new incident is submitted and becomes available to responders.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```text
+Status: Reported
+```
+
+### 2. Accepted
+
+A responder accepts responsibility for handling the incident.
+
+```text
+Reported → Accepted
+```
+
+### 3. Responding
+
+The responder begins responding to or handling the incident.
+
+```text
+Accepted → Responding
+```
+
+### 4. Resolved
+
+Once the situation has been handled, the responder resolves the incident.
+
+```text
+Responding → Resolved
+```
+
+---
+
+## 👥 User Types
+
+### Reporter
+
+Reporters do not need an account.
+
+They can:
+
+* Submit incidents
+* Select an incident category
+* Provide the incident location
+* Describe what happened
+* Provide contact information
+* Upload an optional photo
+
+### Responder
+
+Responders are authenticated users responsible for handling reported incidents.
+
+They can:
+
+* Receive incident alerts
+* View active incidents
+* View incident details
+* Accept incidents
+* Start responding
+* Resolve incidents
+* Add resolution notes
+* View incident history
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology           | Purpose                             |
+| -------------------- | ----------------------------------- |
+| **Laravel**          | Backend framework                   |
+| **PHP**              | Server-side logic                   |
+| **Blade**            | Server-rendered views               |
+| **JavaScript**       | Frontend interaction                |
+| **AJAX / Fetch API** | Asynchronous requests               |
+| **Tailwind CSS**     | Styling and responsive UI           |
+| **Firebase**         | Real-time updates and notifications |
+| **SQLite**           | Local relational database           |
+| **Vite**             | Frontend asset bundling             |
+
+---
+
+## 🔥 Real-Time Architecture
+
+CampusAlert uses Firebase to provide real-time updates between reporters and responders.
+
+For example:
+
+```text
+Reporter submits incident
+        ↓
+Incident is created
+        ↓
+Firebase receives an update
+        ↓
+Responder receives the incident
+        ↓
+Dashboard updates without refresh
+```
+
+Status changes can follow the same pattern:
+
+```text
+Responder accepts incident
+        ↓
+Status changes
+        ↓
+Firebase synchronizes the update
+        ↓
+Connected clients receive the latest status
+```
+
+---
+
+## 🗃️ Core Data Structure
+
+The application revolves around a few core entities:
+
+```text
+Users
+  │
+  │
+  └──────< Incidents
+               │
+               └──────< Incident Status Logs
+```
+
+### Users
+
+Stores authenticated responders.
+
+### Incidents
+
+Stores submitted reports and their current status.
+
+### Incident Status Logs
+
+Stores the history of status changes for each incident.
+
+Example:
+
+```text
+10:31 AM — Reported
+10:32 AM — Accepted
+10:34 AM — Responding
+10:41 AM — Resolved
+```
+
+---
+
+## 🎨 Design System
+
+CampusAlert uses a minimal, warm, and modern visual identity.
+
+### Primary Background
+
+```text
+#F8F4E3
+```
+
+### Primary Dark Color
+
+```text
+#2C3531
+```
+
+### Typography
+
+**Bricolage Grotesque**
+
+The UI is designed around:
+
+* generous whitespace
+* subtle geometric patterns
+* thin borders
+* minimal shadows
+* clear typography
+* simple status indicators
+* responsive layouts
+
+---
+
+## ⚙️ Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/CampusAlert.git
+```
+
+Then enter the project:
+
+```bash
+cd CampusAlert
+```
+
+### 2. Install PHP dependencies
+
+```bash
+composer install
+```
+
+### 3. Install frontend dependencies
+
+```bash
+npm install
+```
+
+### 4. Create your environment file
+
+#### Windows CMD
+
+```bash
+copy .env.example .env
+```
+
+#### PowerShell
+
+```powershell
+Copy-Item .env.example .env
+```
+
+#### macOS / Linux
+
+```bash
+cp .env.example .env
+```
+
+### 5. Generate the application key
+
+```bash
+php artisan key:generate
+```
+
+---
+
+## 🗄️ Database Setup
+
+CampusAlert uses SQLite by default.
+
+Create the database file if it does not exist:
+
+```text
+database/database.sqlite
+```
+
+Then run:
+
+```bash
+php artisan migrate --seed
+```
+
+---
+
+## ▶️ Running CampusAlert
+
+Start Laravel:
+
+```bash
+php artisan serve
+```
+
+Start Vite in another terminal:
+
+```bash
+npm run dev
+```
+
+Then visit:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+## 🔐 Environment Configuration
+
+Sensitive configuration should be stored inside:
+
+```text
+.env
+```
+
+Never commit your `.env` file or private credentials.
+
+Examples of sensitive values include:
+
+* `APP_KEY`
+* database credentials
+* Firebase credentials
+* API keys
+* service account credentials
+
+Use `.env.example` to document required configuration without exposing actual secrets.
+
+---
+
+## 📁 Project Structure
+
+```text
+CampusAlert/
+├── app/
+│   ├── Http/
+│   ├── Models/
+│   └── Providers/
+│
+├── database/
+│   ├── migrations/
+│   └── seeders/
+│
+├── resources/
+│   ├── css/
+│   │   └── app.css
+│   │
+│   ├── js/
+│   │   ├── app.js
+│   │   ├── landing/
+│   │   └── responder/
+│   │
+│   └── views/
+│       ├── layouts/
+│       ├── landing/
+│       ├── auth/
+│       └── responder/
+│
+├── routes/
+│   └── web.php
+│
+└── public/
+```
+
+---
+
+## 🧭 Roadmap
+
+Some planned improvements include:
+
+* [ ] Real-time Firebase integration
+* [ ] Browser notifications
+* [ ] Incident image uploads
+* [ ] Incident tracking page
+* [ ] Responder availability status
+* [ ] Incident filtering and search
+* [ ] Dashboard statistics
+* [ ] Response-time analytics
+* [ ] Incident location mapping
+* [ ] Better notification preferences
+* [ ] Mobile-friendly responder experience
+
+---
+
+## 🤝 Contributions
+
+CampusAlert is currently a personal project, but suggestions, bug reports, and improvements are welcome.
+
+Feel free to open an issue or submit a pull request.
+
+---
+
+## 📄 License
+
+This project is open for personal and educational use.
+
+---
+
+<div align="center">
+
+Built with **Laravel**, **Firebase**, and a focus on real-time response.
+
+**CampusAlert 🚨**
+
+</div>
