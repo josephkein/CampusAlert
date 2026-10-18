@@ -21,5 +21,13 @@ class UserSeeder extends Seeder
             'role' => 'responder',
             'password' => Hash::make('1324')
         ]);
+
+        User::create([
+            'first_name' => 'joseph kein',
+            'last_name' => 'honrada',
+            'email' => 'josephkeinhonrada@gmail.com',
+            'role' => 'admin',
+            'password' => Hash::make('1324')
+        ]);
     }
 }

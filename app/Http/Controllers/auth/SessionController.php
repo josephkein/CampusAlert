@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
 
 class SessionController extends Controller
 {
@@ -31,52 +32,61 @@ class SessionController extends Controller
      */
     public function store(LoginRequest $request)
     {
-        if (Auth::attempt($request->validated())){
-            $request->session()->regenerate();
 
+        $key = "user:" . $request->ip();
+
+        if (RateLimiter::tooManyAttempts($key, 3)){
             return response()->json([
-                'success' => true,
-                'message' => 'Log in successfully'
-            ]);
+                'success' => false,
+                'message' => 'Too many request. Try again after ',
+                'retry_after' => RateLimiter::availableIn($key)
+            ], 429);
         }
 
-        
+        if (!Auth::attempt($request->validated())){
+            // Rate limit add
+            RateLimiter::hit($key, 300);
+
+             return response()->json([
+                'success' => false,
+                'message' => 'Invalid username or password'
+            ], 422);
+            
+        }
+
+        $user = Auth::user();
+
+        $request->session()->regenerate();
+
+        $redirect = '';
+
+        if ($user->role == 'admin'){
+            $redirect = route('admin.dashboard');
+        }
+        else{
+            $redirect = route('responder.dashboard');
+        }
+
         return response()->json([
-            'success' => false,
-            'message' => 'Invalid username or password',
-            'email' => $request->email
+            'success' => true,
+            'message' => 'Log in successfully',
+            'redirect' => $redirect
         ]);
+
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(User $user)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(User $user)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, User $user)
-    {
-        //
-    }
+  
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(User $user)
+    public function destroy(Request $request)
     {
-        //
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect('/login');
     }
 }

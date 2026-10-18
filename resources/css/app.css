@@ -8,6 +8,9 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+html{
+    scroll-behavior: smooth;
+}
 
 .text-primary{
     color: #606993;

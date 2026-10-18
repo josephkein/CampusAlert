@@ -7,8 +7,8 @@
 
                 <div class="relative z-10">
                     <a href="/" class="inline-flex items-center gap-3 text-2xl font-bold text-[#606993]">
-                        <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#606993] text-white shadow-md">
-                            <i class="fa-solid fa-bell text-lg"></i>
+                        <span class="flex h-11 w-11 items-center justify-center rounded-xl shadow-md">
+                            <img src="images/campusAlert.png" alt="">
                         </span>
                         CampusAlert
                     </a>
@@ -26,10 +26,12 @@
 
             <section class="flex items-center justify-center px-7 py-12 sm:px-14 lg:px-16">
                 <div class="w-full max-w-md">
-                    <div class="mb-9">
+                    <div class="mb-5">
                         <h2 class="text-3xl font-bold text-[#252a3d]">Welcome back!</h2>
                         <p class="mt-2 text-[#7a8093]">Sign in to your responder account.</p>
                     </div>
+
+                    <p class="hidden font-medium p-3 border border-red-400 bg-red-50 text-center rounded text-red-400 mb-5" id="incorrectCredentials"></p>
 
                     <form method="POST" class="space-y-5" id="login">
                         @csrf
@@ -40,11 +42,9 @@
                                 <span class="pointer-events-none absolute inset-y-0 left-0 flex w-12 items-center justify-center text-[#8c93aa]">
                                     <i class="fa-solid fa-envelope"></i>
                                 </span>
-                                <input type="email" name="email" id="email" value="{{ old('email') }}" autocomplete="email" placeholder="name@campus.edu" required class="w-full rounded-xl border @error('email') border-red-400 @else border-[#dfe2eb] @enderror bg-[#fafbfe] py-3.5 pl-12 pr-4 text-[#252a3d] outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
+                                <input type="email" name="email" id="email" value="{{ old('email') }}" autocomplete="email" placeholder="name@campus.edu" class="w-full rounded-xl border @error('email') border-red-400 @else border-[#dfe2eb] @enderror bg-[#fafbfe] py-3.5 pl-12 pr-4 text-[#252a3d] outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
                             </div>
-                            @error('email')
-                                <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
-                            @enderror
+                            <p class="hidden mt-2 text-sm text-red-500" id="emailError">The email field must be a valid email address.</p>
                         </div>
 
                         <div>
@@ -53,14 +53,12 @@
                                 <span class="pointer-events-none absolute inset-y-0 left-0 flex w-12 items-center justify-center text-[#8c93aa]">
                                     <i class="fa-solid fa-lock"></i>
                                 </span>
-                                <input type="password" name="password" id="password" autocomplete="current-password" placeholder="Enter your password" required class="w-full rounded-xl border @error('password') border-red-400 @else border-[#dfe2eb] @enderror bg-[#fafbfe] py-3.5 pl-12 pr-12 text-[#252a3d] outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
+                                <input type="password" name="password" id="password" autocomplete="current-password" placeholder="Enter your password" class="w-full rounded-xl border @error('password') border-red-400 @else border-[#dfe2eb] @enderror bg-[#fafbfe] py-3.5 pl-12 pr-12 text-[#252a3d] outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
                                 <button type="button" id="togglePassword" class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-[#8c93aa] transition hover:text-[#606993]" aria-label="Show password">
                                     <i class="fa-solid fa-eye"></i>
                                 </button>
                             </div>
-                            @error('password')
-                                <p class="mt-2 text-sm text-red-500">{{ $message }}</p>
-                            @enderror
+                            <p class="hidden mt-2 text-sm text-red-500" id="passwordError">The password field is required.</p>
                         </div>
 
                         <div class="flex items-center justify-between gap-4 text-sm">
@@ -71,9 +69,8 @@
                             <a href="" class="font-semibold text-[#606993] transition hover:text-[#444c78] hover:underline">Forgot password?</a>
                         </div>
 
-                        <button type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#606993] px-5 py-3.5 font-semibold text-white shadow-lg shadow-[#606993]/20 transition hover:-translate-y-0.5 hover:bg-[#515a83] focus:outline-none focus:ring-4 focus:ring-[#606993]/20 active:translate-y-0">
+                        <button id="signin" type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#606993] px-5 py-3.5 font-semibold text-white shadow-lg shadow-[#606993]/20 transition hover:-translate-y-0.5 hover:bg-[#515a83] focus:outline-none focus:ring-4 focus:ring-[#606993]/20 active:translate-y-0">
                             Sign in
-                            <i class="fa-solid fa-arrow-right text-sm"></i>
                         </button>
                     </form>
 
@@ -83,16 +80,4 @@
         </div>
     </main>
 
-    <script>
-        const togglePassword = document.getElementById('togglePassword');
-        const password = document.getElementById('password');
-
-        togglePassword.addEventListener('click', () => {
-            const isHidden = password.type === 'password';
-            password.type = isHidden ? 'text' : 'password';
-            togglePassword.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
-            togglePassword.querySelector('i').classList.toggle('fa-eye', !isHidden);
-            togglePassword.querySelector('i').classList.toggle('fa-eye-slash', isHidden);
-        });
-    </script>
 </x-layout>
