@@ -28,7 +28,7 @@
                 <div class="w-full max-w-md">
                     <div class="mb-5">
                         <h2 class="text-3xl font-bold text-[#252a3d]">Welcome back!</h2>
-                        <p class="mt-2 text-[#7a8093]">Sign in to your responder account.</p>
+                        <p class="mt-2 text-[#7a8093]">Sign in to your responder or admin account.</p>
                     </div>
 
                     <p class="hidden font-medium p-3 border border-red-400 bg-red-50 text-center rounded text-red-400 mb-5" id="incorrectCredentials"></p>
@@ -66,7 +66,7 @@
                                 <input type="checkbox" name="remember" id="remember" class="h-4 w-4 rounded border-[#c9cdda] accent-[#606993]">
                                 Remember me
                             </label>
-                            <a href="" class="font-semibold text-[#606993] transition hover:text-[#444c78] hover:underline">Forgot password?</a>
+                            {{-- <a href="" class="font-semibold text-[#606993] transition hover:text-[#444c78] hover:underline">Forgot password?</a> --}}
                         </div>
 
                         <button id="signin" type="submit" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#606993] px-5 py-3.5 font-semibold text-white shadow-lg shadow-[#606993]/20 transition hover:-translate-y-0.5 hover:bg-[#515a83] focus:outline-none focus:ring-4 focus:ring-[#606993]/20 active:translate-y-0">
@@ -74,7 +74,11 @@
                         </button>
                     </form>
 
-                    <p class="mt-8 text-center text-sm text-[#9297a8]">Need help? <a href="" class="font-semibold text-[#606993] hover:underline">Contact campus support</a></p>
+                    <nav aria-label="Privacy and terms" class="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-sm font-semibold text-[#606993]">
+                        <a href="{{ route('privacy-policy') }}" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#606993]">Privacy Policy</a>
+                        <a href="{{ route('terms-of-use') }}" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#606993]">Terms of Use</a>
+                    </nav>
+                    <p class="mt-4 text-center text-xs leading-6 text-[#9297a8]">Account access is limited to authorized responders and administrators.</p>
                 </div>
             </section>
         </div>

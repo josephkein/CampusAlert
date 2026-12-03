@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('incident_status_logs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('incident_id')->constrained('incidents')->onDelete('cascade');
+            $table->foreignId('user_id')->nullable()->constrained('users')->nullOnDelete();
             $table->enum('status', [
                 'reported', 
                 'accepted', 
@@ -25,6 +26,7 @@ return new class extends Migration
             
             $table->timestamps();
         });
+        
     }
 
     /**

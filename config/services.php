@@ -2,6 +2,11 @@
 
 return [
 
+    'firebase' => [
+        'project_id' => env('FIREBASE_PROJECT_ID', 'campusalert-fa71c'),
+        'credentials' => env('FIREBASE_CREDENTIALS', storage_path('app/private/firebase-service-account.json')),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

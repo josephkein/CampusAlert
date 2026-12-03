@@ -15,7 +15,6 @@
 
         <section class="relative mx-auto grid w-full max-w-7xl items-center gap-10 px-6 pb-16 pt-8 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-16 lg:pb-24 lg:pt-12">
             <div class="relative z-10 max-w-2xl">
-                <div class="inline-flex items-center gap-2 rounded-full border border-[#606993]/15 bg-white/75 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#606993] shadow-sm"><span class="h-2 w-2 rounded-full bg-[#ed8c69]"></span> SLSU Main Campus response</div>
                 <h1 class="mt-7 text-5xl font-extrabold leading-[1.06] tracking-tight text-[#252a3d] sm:text-6xl xl:text-7xl">When something happens, <span class="text-[#606993]">help starts here<span class="text-[#ed8c69]">.</span></span></h1>
                 <p class="mt-7 max-w-xl text-lg leading-8 text-[#697087]">Report a campus incident in minutes. Give responders the details they need, then follow your report as it moves toward resolution.</p>
                 <div class="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -24,9 +23,8 @@
                 </div>
                 <p class="mt-7 flex items-start gap-2 text-sm leading-6 text-[#697087]"><i class="fa-solid fa-circle-info mt-1 text-[#606993]" aria-hidden="true"></i> For immediate, life-threatening danger, contact local emergency services first.</p>
             </div>
-            <div class="relative isolate min-h-[420px] overflow-hidden rounded-[2rem] bg-[#dfe9ed] shadow-2xl shadow-[#252a3d]/10 sm:min-h-[520px] lg:min-h-[600px]">
-                <div aria-hidden="true" class="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#b9cad9]/70"></div>
-                <div aria-hidden="true" class="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-[#f1d7bc]"></div>
+            <div class="relative isolate min-h-[420px] rounded-[2rem] sm:min-h-[520px] lg:min-h-[600px]">
+
                 <div aria-hidden="true" class="absolute inset-6 rounded-[1.5rem] border border-white/60"></div>
                 <div class="absolute left-5 top-5 z-20 rounded-2xl border border-white/70 bg-white/85 px-4 py-3 shadow-lg shadow-[#252a3d]/10 backdrop-blur-sm sm:left-7 sm:top-7"><p class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#8c93aa]">CampusAlert</p><p class="mt-1 text-sm font-extrabold text-[#252a3d]">Ready when you need us</p></div>
                 <img src="/images/mascoot.png" alt="CampusAlert responder mascot" class="absolute -bottom-12 left-1/2 z-10 h-[430px] max-w-none -translate-x-1/2 object-contain sm:-bottom-16 sm:h-[560px] lg:h-[650px]">
@@ -70,12 +68,28 @@
 
         <section class="px-6 pb-20 sm:px-10 sm:pb-24 lg:px-16"><div class="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-[#f0dfce] px-6 py-12 sm:px-10 lg:px-14 lg:py-14"><div aria-hidden="true" class="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[#edb790]/35"></div><div class="relative z-10 flex flex-wrap items-center justify-between gap-8"><div class="max-w-2xl"><p class="text-xs font-extrabold uppercase tracking-[0.2em] text-[#9b654d]">We're here to help</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight text-[#252a3d] sm:text-4xl">See something that needs attention?</h2><p class="mt-3 text-base leading-7 text-[#655f61]">Share the details you know so campus responders can take the next step.</p></div><button type="button" data-report-modal-open class="inline-flex items-center gap-3 rounded-xl bg-[#303959] px-6 py-4 text-sm font-extrabold text-white shadow-lg shadow-[#303959]/20 transition hover:-translate-y-1 hover:bg-[#515a83]">Report an incident <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></button></div></div></section>
 
-        <footer class="border-t border-[#dedacb] px-6 py-10 sm:px-10 lg:px-16"><div class="mx-auto flex max-w-7xl flex-col justify-between gap-7 md:flex-row md:items-end"><div><a href="#home" class="inline-flex items-center gap-3 text-xl font-extrabold text-[#252a3d]"><span class="flex h-10 w-10 overflow-hidden rounded-xl"><img src="/images/campusAlert.png" alt="" class="h-full w-full object-contain"></span>CampusAlert<span class="text-[#ed8c69]">.</span></a><p class="mt-3 max-w-sm text-sm leading-6 text-[#697087]">Campus incident reporting and response for SLSU Main Campus.</p></div><nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold text-[#606993]"><a href="#home" class="hover:underline">Home</a><a href="#how-it-works" class="hover:underline">How it works</a><a href="#incident-types" class="hover:underline">Incident types</a><button type="button" data-track-modal-open class="hover:underline">Track report</button><a href="/login" class="hover:underline">Responder login</a></nav></div></footer>
+        <footer class="border-t border-[#dedacb] px-6 py-10 sm:px-10 lg:px-16">
+            <div class="mx-auto flex max-w-7xl flex-col justify-between gap-7 md:flex-row md:items-end">
+                <div>
+                    <a href="#home" class="inline-flex items-center gap-3 text-xl font-extrabold text-[#252a3d]"><span class="flex h-10 w-10 overflow-hidden rounded-xl"><img src="/images/campusAlert.png" alt="" class="h-full w-full object-contain"></span>CampusAlert<span class="text-[#ed8c69]">.</span></a>
+                    <p class="mt-3 max-w-sm text-sm leading-6 text-[#697087]">Campus incident reporting and response for SLSU Main Campus.</p>
+                </div>
+                <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-3 text-sm font-bold text-[#606993]">
+                    <a href="#home" class="hover:underline">Home</a>
+                    <a href="#how-it-works" class="hover:underline">How it works</a>
+                    <a href="#incident-types" class="hover:underline">Incident types</a>
+                    <button type="button" data-track-modal-open class="hover:underline">Track report</button>
+                    <a href="/login" class="hover:underline">Responder login</a>
+                    <a href="{{ route('privacy-policy') }}" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#606993]">Privacy Policy</a>
+                    <a href="{{ route('terms-of-use') }}" class="hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#606993]">Terms of Use</a>
+                </nav>
+            </div>
+        </footer>
 
-        <div id="report-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#252a3d]/60 p-0 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+        <div id="report-modal" class="fixed inset-0 z-50 hidden h-dvh items-center justify-center bg-[#252a3d]/60 p-3 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
             <div data-report-modal-backdrop class="absolute inset-0"></div>
 
-            <section class="relative flex h-[100dvh] mx-3 w-full max-w-4xl flex-col overflow-hidden bg-white shadow-2xl shadow-[#252a3d]/25 sm:h-[calc(100dvh-3rem)] sm:rounded-[2rem] lg:grid lg:grid-cols-[0.78fr_1.22fr]" aria-describedby="report-modal-description">
+            <section class="relative flex h-full max-h-[56rem] min-h-0 min-w-0 w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl shadow-[#252a3d]/25 sm:rounded-[2rem] lg:grid lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)]" aria-describedby="report-modal-description">
                 <aside class="relative hidden overflow-hidden bg-[#eef0f8] p-9 lg:flex lg:flex-col">
                     <div class="absolute -left-20 -top-20 h-56 w-56 rounded-full bg-[#d9def2]"></div>
                     <div class="absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#dfe4f6]"></div>
@@ -94,73 +108,82 @@
                     <p class="relative z-10 mt-auto text-xs leading-5 text-[#697087]">For immediate, life-threatening emergencies, contact local emergency services first.</p>
                 </aside>
 
-                <div class="flex h-full min-h-0 flex-1 flex-col">
-                    <header class="flex shrink-0 items-start justify-between border-b border-[#dfe2eb] px-5 py-5 sm:px-8 sm:py-6">
-                        <div class="pr-5">
+                <div class="flex h-full min-h-0 min-w-0 flex-1 flex-col">
+                    <header class="flex shrink-0 items-start justify-between gap-3 border-b border-[#dfe2eb] px-4 py-4 sm:px-8 sm:py-6">
+                        <div class="min-w-0">
                             <div class="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#606993] lg:hidden"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> CampusAlert</div>
-                            <h2 id="report-modal-title" class="text-2xl font-bold tracking-tight text-[#252a3d] sm:text-3xl">Report an Incident</h2>
-                            <p id="report-modal-description" class="mt-1.5 text-sm leading-6 text-[#697087]">Tell responders what happened so they can respond quickly.</p>
+                            <h2 id="report-modal-title" tabindex="-1" class="text-xl font-bold tracking-tight text-[#252a3d] outline-none sm:text-3xl">Report an Incident</h2>
+                            <p id="report-modal-description" class="mt-1.5 text-sm leading-5 text-[#697087] sm:leading-6">Tell responders what happened so they can respond quickly.</p>
                         </div>
                         <button type="button" data-report-modal-close class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-[#8c93aa] transition hover:bg-[#eef0f8] hover:text-[#606993]" aria-label="Close report incident form">
                             <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
                         </button>
                     </header>
 
-                    <form class="min-h-0 flex-1 overflow-y-auto px-5 py-6 sm:px-8" method="POST" enctype="multipart/form-data" id="incident-report-form">
+                    <form class="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-y-contain px-4 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 sm:py-6" method="POST" enctype="multipart/form-data" id="incident-report-form">
                         @csrf
                         <div class="grid gap-5 sm:grid-cols-2">
-                            <label class="block text-sm font-semibold text-[#34394c]">
-                                First Name
-                                <span class="relative mt-2 block"><span class="pointer-events-none absolute inset-y-0 left-0 flex w-11 items-center justify-center text-[#8c93aa]"><i class="fa-regular fa-user" aria-hidden="true"></i></span><input type="text" name="first_name" id="first_name" autocomplete="given-name" placeholder="First name" class="h-11 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] pl-11 pr-3.5 text-[#252a3d] outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10"></span>
+                            <label class="block min-w-0 text-sm font-semibold text-[#34394c]">
+                                First Name <i class="text-gray-500">(Optional)</i>
+                                <span class="relative mt-2 block"><span class="pointer-events-none absolute inset-y-0 left-0 flex w-11 items-center justify-center text-[#8c93aa]"><i class="fa-regular fa-user" aria-hidden="true"></i></span><input type="text" name="first_name" id="first_name" autocomplete="given-name" placeholder="First name" class="h-11 min-w-0 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] pl-11 pr-3.5 text-base text-[#252a3d] sm:text-sm outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10"></span>
                             </label>
-                            <label class="block text-sm font-semibold text-[#34394c]">
-                                Last Name
+                            <label class="block min-w-0 text-sm font-semibold text-[#34394c]">
+                                Last Name <i class="text-gray-500">(Optional)</i>
                                 <span class="relative mt-2 block"><span class="pointer-events-none absolute inset-y-0 left-0 flex w-11 items-center justify-center text-[#8c93aa]">
                                     <i class="fa-regular fa-user" aria-hidden="true"></i>
                                 </span>
-                                <input type="text" name="last_name" id="last_name" autocomplete="family-name" placeholder="Last name" class="h-11 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] pl-11 pr-3.5 text-[#252a3d] outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
+                                <input type="text" name="last_name" id="last_name" autocomplete="family-name" placeholder="Last name" class="h-11 min-w-0 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] pl-11 pr-3.5 text-base text-[#252a3d] sm:text-sm outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
                             </span>
                             </label>
                         </div>
 
                         <div class="mt-5 grid gap-5 sm:grid-cols-2">
-                            <label class="block text-sm font-semibold text-[#34394c]">Reporter Type
-                                <select name="reporter_type" id="reporter_type" class="mt-2 h-11 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] px-3.5 text-[#252a3d] outline-none transition focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
+                            <label class="block min-w-0 text-sm font-semibold text-[#34394c]">Reporter Type
+                                <select name="reporter_type" id="reporter_type" class="mt-2 h-11 min-w-0 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] px-3.5 text-base text-[#252a3d] sm:text-sm outline-none transition focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
                                     <option value="student">Student</option>
                                     <option value="employee">Employee</option>
                                     <option value="visitor">Visitor</option></select>
                             </label>
-                            <label class="block text-sm font-semibold text-[#34394c]">Contact Number
-                                <span class="relative mt-2 block"><span class="pointer-events-none absolute inset-y-0 left-0 flex w-11 items-center justify-center text-[#8c93aa]"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><input type="tel" name="contact_number" id="contact_number" autocomplete="tel" placeholder="Contact number" class="h-11 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] pl-11 pr-3.5 text-[#252a3d] outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10"></span>
+                            <label class="block min-w-0 text-sm font-semibold text-[#34394c]">Contact Number <i class="text-gray-500">(Optional)</i>
+                                <span class="relative mt-2 block">
+                                    <span class="pointer-events-none absolute inset-y-0 left-0 flex w-11 items-center justify-center text-[#8c93aa]">
+                                        <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                    </span>
+                                    <input type="tel" name="contact_number" id="contact_number" autocomplete="tel" placeholder="Contact number" class="h-11 min-w-0 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] pl-11 pr-3.5 text-base text-[#252a3d] sm:text-sm outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
+                                </span>
                             </label>
                         </div>
 
                         <div class="mt-5 grid gap-5 sm:grid-cols-2">
-                            <label class="block text-sm font-semibold text-[#34394c]"><span>School ID <span class="font-normal text-[#8c93aa]">(Optional)</span></span><span class="mt-0.5 block text-xs font-normal text-[#697087]">For students and employees</span>
-                                <input type="text" name="school_id" id="school_id" placeholder="School ID" class="mt-2 h-11 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] px-3.5 text-[#252a3d] outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
+                            <label class="block min-w-0 text-sm font-semibold text-[#34394c]">Incident Type
+                                <select name="incident_type" id="incident_type" class="mt-2 h-11 min-w-0 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] px-3.5 text-base text-[#697087] sm:text-sm outline-none transition focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
+                                    
+                                </select>
                             </label>
-                            <label class="block text-sm font-semibold text-[#34394c]">Incident Type
-                                <select name="incident_type" id="incident_type" class="mt-2 h-11 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] px-3.5 text-[#697087] outline-none transition focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10"><option value="" selected disabled>Select incident type</option><option>Medical emergency</option><option>Safety concern</option><option>Property damage</option><option>Other</option></select>
+                            <label class="block min-w-0 text-sm font-semibold text-[#34394c]">
+                                <span>Location</span>
+                                <select name="locations" id="locations" class="mt-2 h-11 min-w-0 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] px-3.5 text-base text-[#697087] sm:text-sm outline-none transition focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
+                                    
+                                </select>
                             </label>
                         </div>
 
-                        <label class="mt-5 block text-sm font-semibold text-[#34394c]">
-                            <span>Location</span>
-                            <select name="locations" id="locations" class="mt-2 h-11 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] px-3.5 text-[#697087] outline-none transition focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
-                                
-                            </select>
-                        </label>
+                        
 
                         <input type="hidden" name="latitude" id="latitude">
                         <input type="hidden" name="longitude" id="longitude">
 
-                        <div id="map" class="hidden mt-5 h-64 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] px-3.5 py-3 text-[#252a3d] outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
+                        <div id="map" class="mt-5 hidden h-56 w-full overflow-hidden rounded-xl border border-[#dfe2eb] bg-[#fafbfe] sm:h-64">
                             {{-- <p class="text-sm text-[#697087]">Map will be displayed here based on the selected location.</p> --}}
 
                         </div>
 
+                        <button type="button" id="currentLocationBtn" class="mt-5 hidden min-h-11 flex w-full items-center justify-center gap-2 rounded-xl bg-green-500 px-4 py-3 text-sm text-white transition hover:-translate-y-0.5 hover:bg-green-600 focus:ring-4 focus:ring-green-500/20">
+                            <i class="fa-solid fa-location-crosshairs text-white"></i>Use current location
+                        </button>
+
                         <label class="mt-5 block text-sm font-semibold text-[#34394c]">Description
-                            <textarea name="description" id="description" rows="4" placeholder="Briefly describe what happened..." class="mt-2 w-full resize-y rounded-xl border border-[#dfe2eb] bg-[#fafbfe] px-3.5 py-3 text-[#252a3d] outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10"></textarea>
+                            <textarea name="description" id="description" rows="4" placeholder="Briefly describe what happened..." class="mt-2 min-h-28 w-full resize-y rounded-xl border border-[#dfe2eb] bg-[#fafbfe] px-3.5 py-3 text-base text-[#252a3d] outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10 sm:text-sm"></textarea>
                         </label>
 
                         <div class="mt-5"><span class="text-sm font-semibold text-[#34394c]">Photo <span class="font-normal text-[#8c93aa]">(Optional)</span></span>
@@ -168,15 +191,25 @@
                                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#606993]/10 text-[#606993]">
                                     <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
                                 </span>
-                                <span>
-                                    <span class="block text-sm font-semibold text-[#606993]" id="image_name">Upload an image</span>
+                                <span class="min-w-0 flex-1">
+                                    <span class="block break-all text-sm font-semibold text-[#606993]" id="image_name">Upload an image</span>
                                     <span class="mt-0.5 block text-xs text-[#8c93aa]">One image file only</span>
                                 </span>
                                 <input type="file" name="photo" id="photo" accept="image/jpeg,image/png,image/jpg" class="sr-only">
                             </label>
                         </div>
 
-                        <div class="mt-7 flex flex-col-reverse gap-3 border-t border-[#dfe2eb] pt-5 sm:flex-row sm:justify-end"><button type="button" data-report-modal-close class="rounded-xl border border-[#dfe2eb] bg-white px-5 py-3 text-sm font-semibold text-[#606993] transition hover:border-[#606993]/45 hover:bg-[#eef0f8]/50">Cancel</button><button type="submit" class="rounded-xl bg-[#606993] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#606993]/20 transition hover:-translate-y-0.5 hover:bg-[#515a83]">Submit Report</button></div>
+                        <div class="mt-7 border-t border-[#dfe2eb] pt-5">
+                            <p id="incident-privacy-notice" class="rounded-xl border border-[#dce0ee] bg-[#eef0f8] p-4 text-xs leading-6 text-[#697087]">
+                                <strong class="font-bold text-[#252a3d]">Before submitting:</strong> We use your report, location, and any optional name, contact details or photo to review and respond to the incident. Share only what is necessary. Reference-code tracking is public, and uploaded photo links may be accessible without sign-in.
+                                Read the <a href="{{ route('privacy-policy') }}" target="_blank" rel="noopener noreferrer" class="font-bold text-[#606993] underline underline-offset-2">Privacy Policy<span class="sr-only"> (opens in a new tab)</span></a>
+                                and <a href="{{ route('terms-of-use') }}" target="_blank" rel="noopener noreferrer" class="font-bold text-[#606993] underline underline-offset-2">Terms of Use<span class="sr-only"> (opens in a new tab)</span></a>.
+                            </p>
+                            <div class="mt-4 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                                <button type="button" data-report-modal-close class="min-h-11 min-w-0 w-full rounded-xl border border-[#dfe2eb] bg-white px-5 py-3 text-sm font-semibold text-[#606993] transition hover:border-[#606993]/45 hover:bg-[#eef0f8]/50 sm:w-auto">Cancel</button>
+                                <button type="submit" aria-describedby="incident-privacy-notice" class="min-h-11 min-w-0 w-full rounded-xl bg-[#606993] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#606993]/20 transition hover:-translate-y-0.5 hover:bg-[#515a83] sm:w-auto" id="submitBtn">Submit Report</button>
+                            </div>
+                        </div>
                     </form>
                 </div>
             </section>

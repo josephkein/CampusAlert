@@ -32,7 +32,7 @@ class LocationSeeder extends Seeder
         ]);
 
         Location::create([
-            'name' => 'Outdoor Sports Court',
+            'name' => 'Oval',
             'latitude' => 10.39283287594288,
             'longitude' => 124.97981775824525,
         ]);
@@ -43,10 +43,10 @@ class LocationSeeder extends Seeder
             'longitude' => 124.97969828201867,
         ]);
 
-        Location::create([
-            'name' => 'Parking Area',
-            'latitude' => 10.3905145142882,
-            'longitude' => 124.98053590374604,
-        ]);
+        // Location::create([
+        //     'name' => 'Parking Area Main Gate',
+        //     'latitude' => 10.3905145142882,
+        //     'longitude' => 124.98053590374604,
+        // ]);
     }
 }

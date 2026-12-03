@@ -32,4 +32,9 @@ class User extends Authenticatable
     public function incidentStatusLogs(){
         return $this->hasMany(IncidentStatusLog::class);
     }
+
+    public function fcmDevices()
+    {
+        return $this->hasMany(FcmDevice::class);
+    }
 }

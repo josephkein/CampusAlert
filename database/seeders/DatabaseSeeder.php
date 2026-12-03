@@ -17,6 +17,6 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        $this->call([UserSeeder::class, LocationSeeder::class]);
+        $this->call([UserSeeder::class, LocationSeeder::class, IncidentTypeSeeder::class]);
     }
 }

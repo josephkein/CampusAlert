@@ -4,6 +4,7 @@ namespace App\Http\Controllers\auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\FcmDevice;
 use Illuminate\Http\Request;
 use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
@@ -25,6 +26,10 @@ class SessionController extends Controller
     public function create()
     {
         //
+    }
+
+    public function show(){
+        
     }
 
     /**
@@ -74,7 +79,6 @@ class SessionController extends Controller
         ]);
 
     }
-
   
 
     /**
@@ -82,6 +86,15 @@ class SessionController extends Controller
      */
     public function destroy(Request $request)
     {
+        // Keep registrations on the responder's other browsers.
+        $registrationId = $request->session()->get('fcm_registration_id');
+
+        if ($registrationId){
+            FcmDevice::where('user_id', Auth::id())
+                ->where('registration_id', $registrationId)
+                ->delete();
+        }
+
         Auth::logout();
 
         $request->session()->invalidate();

@@ -24,4 +24,9 @@ class Incident extends Model
     public function statusLogs(){
         return $this->hasMany(IncidentStatusLog::class);
     }
+
+    public function latestStatusLogs(){
+        return $this->hasOne(IncidentStatusLog::class)->latestOfMany();
+    }
 }
+                

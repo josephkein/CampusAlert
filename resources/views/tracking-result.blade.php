@@ -17,14 +17,14 @@
 
             <section class="mt-10 rounded-[1.5rem] border border-[#606993]/15 bg-white/75 p-6 shadow-[0_18px_45px_rgba(55,65,110,0.08)] backdrop-blur-sm sm:mt-14 sm:p-9">
                 
-                <input type="hidden" id="incident-latitude" value="{{ $incident->latitude }}">
-                <input type="hidden" id="incident-longitude" value="{{ $incident->longitude }}">
+                <input type="hidden" id="tracking-latitude" value="{{ $incident->latitude }}">
+                <input type="hidden" id="tracking-longitude" value="{{ $incident->longitude }}">
 
                 <div class="flex flex-col gap-6 border-b border-[#dfe2eb] pb-7 sm:flex-row sm:items-start sm:justify-between">
                     <div>
                         <p class="text-sm font-bold uppercase tracking-[0.16em] text-[#606993]">Incident {{ $incident->reference_code }}</p>
                         <h1 class="mt-3 text-3xl font-bold tracking-tight text-[#252a3d] sm:text-4xl">{{ $incident->incidentType->name }}</h1>
-                        <p class="mt-2 flex items-center gap-2 text-base text-[#697087]"><i class="fa-solid fa-location-dot text-[#606993]" aria-hidden="true"></i>{{ $incident->location->name ?? 'Unknown Location' }}@if(!$incident->location)<span id="view-map" class="text-blue-500 cursor-pointer hover:underline">View on Map</span>@endif</p>
+                        <p class="mt-2 flex items-center gap-2 text-base text-[#697087]"><i class="fa-solid fa-location-dot text-[#606993]" aria-hidden="true"></i>{{ $incident->location->name ?? 'Unknown Location' }}@if(!$incident->location)<button id="view-map" type="button" aria-haspopup="dialog" aria-controls="incident-map" class="text-blue-500 cursor-pointer hover:underline">View on Map</button>@endif</p>
                     </div>
                     <div class="w-full rounded-2xl border border-[#606993]/15 bg-[#eef0f8]/70 px-5 py-4 sm:w-auto sm:min-w-44">
                         <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#697087]">Current Status</p>
@@ -91,7 +91,15 @@
             <a href="/" class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#606993] transition hover:text-[#444c78] hover:underline"><i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>Back to CampusAlert</a>
         </div>
     </main>
-    <div id="incident-map" class="fixed hidden inset-0 z-50 flex items-center justify-center bg-[#252a3d]/60">
-        <div id="map" class="h-104 w-full max-w-2xl rounded-md"></div>
+    <div id="incident-map" role="dialog" aria-modal="true" aria-labelledby="tracking-map-heading" class="fixed hidden inset-0 z-50 flex items-center justify-center bg-[#252a3d]/60 p-4 sm:p-6">
+        <div class="flex max-h-[calc(100dvh-3rem)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#dfe2eb] px-4 py-3 sm:px-6">
+                <h2 id="tracking-map-heading" class="font-bold text-[#252a3d]">Incident location</h2>
+                <button id="tracking-map-back" type="button" class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#eef0f8] px-4 py-2 text-sm font-bold text-[#606993] transition hover:bg-[#e1e5f2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#606993]">
+                    <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Back to tracking
+                </button>
+            </div>
+            <div id="map" class="h-[70dvh] max-h-[640px] min-h-0 w-full"></div>
+        </div>
     </div>
 </x-layout>

@@ -10,8 +10,12 @@
                         <p class="mt-1 text-sm text-[#697087]">Your campus response, all in one view.</p>
                     </div>
                     <div class="relative flex items-center gap-3">
-                        <a href="/responder/notifications" aria-label="View notifications" class="flex h-11 w-11 items-center justify-center text-3xl text-[#606993] transition hover:-translate-y-0.5"><i class="fa-solid fa-bell" aria-hidden="true"></i></a>
-                        <span class="absolute -right-1 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold leading-none text-white">{{ $incident['reported'] }}</span>
+                        <a href="{{ route('responder.notifications') }}" aria-label="View notifications" class="flex h-11 w-11 items-center justify-center text-3xl text-[#606993]"><i class="fa-solid fa-bell" aria-hidden="true"></i></a>
+                        <div class="absolute bg-white border">
+                        </div>
+                        @if($incident['notification'] > 0)
+                            <span class="absolute left-5 -top-1 flex h-6 w-6 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold leading-none text-white">{{ $incident['notification'] }}</span>
+                        @endif
                     </div>
                 </header>
 
@@ -44,7 +48,7 @@
                 <section aria-labelledby="overview-heading" class="mb-8">
 
                     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                        <article class="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#eadccf] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                        <article class="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#eadccf] bg-white p-5 shadow-sm">
                             <div class="absolute inset-x-0 top-0 h-1 bg-[#e48862]"></div>
                             <div class="flex items-start justify-between">
                                 <h3 class="mt-2 font-bold text-[#252a3d]">Reported</h3>
@@ -56,7 +60,8 @@
                             
                             <p class="mt-1 text-sm text-[#697087]">New campus reports</p>
                         </article>
-                        <article class="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#e9dfc8] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+
+                        <article class="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#e9dfc8] bg-white p-5 shadow-sm">
                             <div class="absolute inset-x-0 top-0 h-1 bg-[#e2b45b]"></div>
                             <div class="flex items-start justify-between">
                                 <h3 class="mt-2 font-bold text-[#252a3d]">Accepted</h3>
@@ -68,7 +73,8 @@
                             
                             <p class="mt-1 text-sm text-[#697087]">Ready for action</p>
                         </article>
-                        <article class="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#dcdfee] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+
+                        <article class="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#dcdfee] bg-white p-5 shadow-sm">
                             <div class="absolute inset-x-0 top-0 h-1 bg-[#7888ba]"></div>
                             <div class="flex items-start justify-between">
                                 <h3 class="mt-2 font-bold text-[#252a3d]">Responding</h3>
@@ -80,7 +86,7 @@
 
                             <p class="mt-1 text-sm text-[#697087]">Response in progress</p>
                         </article>
-                        <article class="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#d9e7d7] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                        <article class="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#d9e7d7] bg-white p-5 shadow-sm">
                             <div class="absolute inset-x-0 top-0 h-1 bg-[#78a37a]"></div>
                             <div class="flex items-start justify-between">
                                 <h3 class="mt-2 font-bold text-[#252a3d]">Resolved</h3>
@@ -94,37 +100,48 @@
                     </div>
                 </section>
 
-                <div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1.55fr)_minmax(300px,0.85fr)]">
+                <div class="">
                     <section aria-labelledby="feed-heading" class="overflow-hidden rounded-[1.75rem] border border-[#e8e4d7] bg-white shadow-sm">
                         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#ece9df] px-5 py-5 sm:px-6">
                             <div><h2 id="feed-heading" class="mt-1 text-xl font-extrabold text-[#252a3d]">Latest incidents</h2></div>
                             <a href="/responder/active-incidents" class="inline-flex items-center gap-2 text-sm font-bold text-[#606993] hover:underline">View all <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a>
                         </div>
                         <ul class="divide-y divide-[#f0eee8]">
+                            @if ($incident['latestIncidents']->isEmpty())
+                                <li class="flex flex-col flex-wrap items-center gap-4 px-5 py-5 transition sm:px-6">
+                                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#fff0e8] text-lg text-[#cb6e45]">
+                                        <i class="fa-solid fa-flag" aria-hidden="true"></i>
+                                    </span>
+                                    <div class="w-full flex items-center flex-col justify-center">
+                                        <h3 class="font-bold text-[#252a3d] text-center">No incidents reported</h3>
+                                        <p class="mt-1 text-sm text-[#697087] text-center">There are currently no new incidents to display.</p>
+                                    </div>
+                                </li>
+                            @endif
+
+                            @foreach ($incident['latestIncidents'] as $latestIncident):
+                                
                             <li class="flex flex-wrap items-center gap-4 px-5 py-5 transition hover:bg-[#fffaf4] sm:px-6">
-                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#fff0e8] text-lg text-[#cb6e45]"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i></span>
-                                <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><h3 class="font-bold text-[#252a3d]">Medical emergency</h3><span class="text-xs text-[#8c93aa]">CA-1024</span></div><p class="mt-1 text-sm text-[#697087]"><i class="fa-solid fa-location-dot mr-1 text-[#9ca4bc]" aria-hidden="true"></i> Library Entrance <span class="mx-1 text-[#c1c5d1]">/</span> 9:42 AM</p></div>
+                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#fff0e8] text-lg text-[#cb6e45]">
+                                    @if($latestIncident->incidentType->name == 'Medical emergency')
+                                        <i class="fa-solid fa-kit-medical" aria-hidden="true"></i>
+                                    @elseif($latestIncident->incidentType->name == 'Safety concern')
+                                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                                    @elseif($latestIncident->incidentType->name == 'Property damage')
+                                        <i class="fa-solid fa-building-circle-exclamation" aria-hidden="true"></i>
+                                    @else
+                                        <i class="fa-solid fa-flag" aria-hidden="true"></i>
+                                    @endif
+                                </span>
+                                <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><h3 class="font-bold text-[#252a3d]">{{ $latestIncident->incidentType->name ?? 'Unknown Incident Type' }}</h3><span class="text-xs text-[#8c93aa]">{{ $latestIncident->reference_code }}</span></div><p class="mt-1 text-sm text-[#697087]"><i class="fa-solid fa-location-dot mr-1 text-[#9ca4bc]" aria-hidden="true"></i> {{ $latestIncident->location->name ?? 'Unknown Location' }} <span class="mx-1 text-[#c1c5d1]">/</span> {{ $latestIncident->created_at->format('g:i A') }}</p></div>
                                 <span class="rounded-full bg-[#fff0e8] px-3 py-1.5 text-xs font-bold text-[#b45f39]">Reported</span>
                             </li>
-                            <li class="flex flex-wrap items-center gap-4 px-5 py-5 transition hover:bg-[#fffaf4] sm:px-6">
-                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#fff0e8] text-lg text-[#cb6e45]"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
-                                <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><h3 class="font-bold text-[#252a3d]">Safety concern</h3><span class="text-xs text-[#8c93aa]">CA-1023</span></div><p class="mt-1 text-sm text-[#697087]"><i class="fa-solid fa-location-dot mr-1 text-[#9ca4bc]" aria-hidden="true"></i> Engineering Building <span class="mx-1 text-[#c1c5d1]">/</span> 9:18 AM</p></div>
-                                <span class="rounded-full bg-[#fff0e8] px-3 py-1.5 text-xs font-bold text-[#b45f39]">Reported</span>
-                            </li>
-                            <li class="flex flex-wrap items-center gap-4 px-5 py-5 transition hover:bg-[#fafbff] sm:px-6">
-                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#fff6e3] text-lg text-[#ad7d24]"><i class="fa-solid fa-building-circle-exclamation" aria-hidden="true"></i></span>
-                                <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><h3 class="font-bold text-[#252a3d]">Property damage</h3><span class="text-xs text-[#8c93aa]">CA-1022</span></div><p class="mt-1 text-sm text-[#697087]"><i class="fa-solid fa-location-dot mr-1 text-[#9ca4bc]" aria-hidden="true"></i> Science Hall <span class="mx-1 text-[#c1c5d1]">/</span> 8:56 AM</p></div>
-                                <span class="rounded-full bg-[#fff6e3] px-3 py-1.5 text-xs font-bold text-[#8d671c]">Accepted</span>
-                            </li>
-                            <li class="flex flex-wrap items-center gap-4 px-5 py-5 transition hover:bg-[#fafbff] sm:px-6">
-                                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#eef0f8] text-lg text-[#606993]"><i class="fa-solid fa-kit-medical" aria-hidden="true"></i></span>
-                                <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><h3 class="font-bold text-[#252a3d]">Medical emergency</h3><span class="text-xs text-[#8c93aa]">CA-1021</span></div><p class="mt-1 text-sm text-[#697087]"><i class="fa-solid fa-location-dot mr-1 text-[#9ca4bc]" aria-hidden="true"></i> Student Center <span class="mx-1 text-[#c1c5d1]">/</span> 8:35 AM</p></div>
-                                <span class="rounded-full bg-[#eef0f8] px-3 py-1.5 text-xs font-bold text-[#606993]">Responding</span>
-                            </li>
+
+                            @endforeach
                         </ul>
                     </section>
 
-                    <section aria-labelledby="activity-heading" class="overflow-hidden rounded-[1.75rem] border border-[#e8e4d7] bg-white shadow-sm">
+                    {{-- <section aria-labelledby="activity-heading" class="overflow-hidden rounded-[1.75rem] border border-[#e8e4d7] bg-white shadow-sm">
                         <div class="border-b border-[#ece9df] px-5 py-5 sm:px-6"><h2 id="activity-heading" class="mt-1 text-xl font-extrabold text-[#252a3d]">Recent activity</h2></div>
                         <ol class="space-y-0 px-5 py-1 sm:px-6">
                             <li class="flex gap-3 py-5"><span class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#fff0e8] text-xs text-[#cb6e45]"><i class="fa-solid fa-flag" aria-hidden="true"></i></span><div><p class="text-sm font-bold text-[#252a3d]">New report received</p><p class="mt-1 text-xs leading-5 text-[#697087]">Medical emergency at Library Entrance</p><p class="mt-2 text-xs font-bold text-[#a0a5b5]">9:42 AM</p></div></li>
@@ -132,7 +149,7 @@
                             <li class="flex gap-3 border-t border-[#f0eee8] py-5"><span class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#eaf3e9] text-xs text-[#587157]"><i class="fa-solid fa-check" aria-hidden="true"></i></span><div><p class="text-sm font-bold text-[#252a3d]">Incident resolved</p><p class="mt-1 text-xs leading-5 text-[#697087]">CA-1019 at Main Gate</p><p class="mt-2 text-xs font-bold text-[#a0a5b5]">8:20 AM</p></div></li>
                         </ol>
                         <div class="px-5 pb-5 sm:px-6"><a href="/responder/incident-history" class="flex items-center justify-between rounded-xl bg-[#eef0f8] px-4 py-3 text-sm font-bold text-[#606993] transition hover:bg-[#e1e5f2]"><span>View incident history</span><i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></a></div>
-                    </section>
+                    </section> --}}
                 </div>
             </div>
         </main>
