@@ -2,6 +2,7 @@ if (document.querySelector('#incidents-active')){
     let searchInput = document.querySelector('#incident-search');
     let statusFilter = document.querySelector('#incident-status');
     let typeFilter = document.querySelector('#incident_type');
+    let assignmentFilter = document.querySelector('#incident-assignment');
     let previousButton = document.querySelector('#active-previous');
     let nextButton = document.querySelector('#active-next');
     let queryParams = new URLSearchParams(window.location.search);
@@ -12,22 +13,24 @@ if (document.querySelector('#incidents-active')){
 
     searchInput.value = queryParams.get('search') ?? '';
     statusFilter.value = queryParams.get('status') ?? '';
+    assignmentFilter.value = queryParams.get('assignment') ?? '';
     typeFilter.disabled = true;
 
-    // Send the search, both filters, and the requested page together.
+    // Send the search, selected filters, and the requested page together.
     async function fetchIncidents(page = 1) {
         let requestId = ++latestRequest;
         let params = new URLSearchParams();
         params.set('search', searchInput.value.trim());
         params.set('status', statusFilter.value);
         params.set('incident_type', typeFilter.value);
+        params.set('assignment', assignmentFilter.value);
         params.set('page', page);
 
         previousButton.disabled = true;
         nextButton.disabled = true;
 
         try{
-            let response = await fetch(`/responder/active-incidents/data?${params.toString()}`, {
+            let response = await fetch(`/responder/active-incidents?${params.toString()}`, {
                 headers: {
                     'Accept' : 'application/json',
                 }
@@ -46,6 +49,11 @@ if (document.querySelector('#incidents-active')){
 
             if (!data.success){
                 throw new Error('Failed to fetch incidents!');
+            }
+
+            if (page > data.incidents.last_page){
+                fetchIncidents(data.incidents.last_page);
+                return;
             }
 
             renderIncidents(data);
@@ -71,7 +79,7 @@ if (document.querySelector('#incidents-active')){
         }
     }
 
-    // Start again from page 1 when the search or either filter changes.
+    // Start again from page 1 when the search or any filter changes.
     searchInput.addEventListener('input', () => {
         clearTimeout(timer);
         previousButton.disabled = true;
@@ -88,6 +96,11 @@ if (document.querySelector('#incidents-active')){
     });
 
     typeFilter.addEventListener('change', () => {
+        clearTimeout(timer);
+        fetchIncidents(1);
+    });
+
+    assignmentFilter.addEventListener('change', () => {
         clearTimeout(timer);
         fetchIncidents(1);
     });

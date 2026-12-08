@@ -12,7 +12,7 @@
                 </header>
 
                 <section aria-label="Incident filters" class="mb-6 rounded-2xl border border-[#e8e4d7] bg-white p-4 shadow-sm sm:p-5">
-                    <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_220px_220px]">
+                    <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_180px_200px_200px]">
                         <div>
                             <label for="incident-search" class="sr-only">Search reference</label>
                             <div class="relative">
@@ -29,10 +29,18 @@
                                 <option value="responding">Responding</option>
                             </select>
                         </div>
-                        <div class="sm:col-span-2 xl:col-span-1">
+                        <div>
                             <label for="incident_type" class="sr-only">Filter by type</label>
                             <select id="incident_type" class="h-12 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] px-4 text-sm font-medium text-[#697087] outline-none transition focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
                                 <option value="">All types</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="incident-assignment" class="sr-only">Filter by assignment</label>
+                            <select id="incident-assignment" class="h-12 w-full rounded-xl border border-[#dfe2eb] bg-[#fafbfe] px-4 text-sm font-medium text-[#697087] outline-none transition focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10">
+                                <option value="">All active incidents</option>
+                                <option value="mine">Assigned to me</option>
+                                <option value="unassigned">Unassigned</option>
                             </select>
                         </div>
                     </div>

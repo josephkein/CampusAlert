@@ -183,19 +183,19 @@
                         </button>
 
                         <label class="mt-5 block text-sm font-semibold text-[#34394c]">Description
-                            <textarea name="description" id="description" rows="4" placeholder="Briefly describe what happened..." class="mt-2 min-h-28 w-full resize-y rounded-xl border border-[#dfe2eb] bg-[#fafbfe] px-3.5 py-3 text-base text-[#252a3d] outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10 sm:text-sm"></textarea>
+                            <textarea name="description" id="description" rows="4" required maxlength="255" placeholder="Briefly describe what happened..." class="mt-2 min-h-28 w-full resize-y rounded-xl border border-[#dfe2eb] bg-[#fafbfe] px-3.5 py-3 text-base text-[#252a3d] outline-none transition placeholder:text-[#a9adbc] focus:border-[#606993] focus:bg-white focus:ring-4 focus:ring-[#606993]/10 sm:text-sm"></textarea>
                         </label>
 
                         <div class="mt-5"><span class="text-sm font-semibold text-[#34394c]">Photo <span class="font-normal text-[#8c93aa]">(Optional)</span></span>
-                            <label class="mt-2 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#c9cdda] bg-[#fafbfe] px-4 py-4 transition hover:border-[#606993] hover:bg-[#eef0f8]/45">
+                            <label class="relative mt-2 flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-[#c9cdda] bg-[#fafbfe] px-4 py-4 transition hover:border-[#606993] hover:bg-[#eef0f8]/45 focus-within:border-[#606993] focus-within:ring-4 focus-within:ring-[#606993]/10">
                                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#606993]/10 text-[#606993]">
                                     <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
                                 </span>
                                 <span class="min-w-0 flex-1">
-                                    <span class="block break-all text-sm font-semibold text-[#606993]" id="image_name">Upload an image</span>
+                                    <span class="block truncate text-sm font-semibold text-[#606993]" id="image_name">Upload an image</span>
                                     <span class="mt-0.5 block text-xs text-[#8c93aa]">One image file only</span>
                                 </span>
-                                <input type="file" name="photo" id="photo" accept="image/jpeg,image/png,image/jpg" class="sr-only">
+                                <input type="file" name="photo" id="photo" aria-label="Upload an incident photo (optional)" class="absolute inset-0 h-full w-full cursor-pointer opacity-0" accept="image/jpeg,image/png,image/jpg">
                             </label>
                         </div>
 

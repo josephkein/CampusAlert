@@ -40,11 +40,18 @@ class FirebaseNotificationTest extends TestCase
         $this->postJson('/responder/notification-devices', ['registration_id' => 'browser-a'])->assertOk();
         $this->assertDatabaseCount('fcm_devices', 1);
         $this->assertDatabaseHas('fcm_devices', ['registration_id' => 'browser-a', 'user_id' => $responder->id]);
+        $this->assertDatabaseCount('activity_logs', 1);
+        $this->assertDatabaseHas('activity_logs', [
+            'user_id' => $responder->id,
+            'action' => 'Push Enabled',
+            'description' => 'Registered this browser for incident push notifications.',
+        ]);
 
         // Switching accounts in the same browser replaces the old association.
         $this->actingAs($other)->postJson('/responder/notification-devices', ['registration_id' => 'browser-a'])->assertOk();
         $this->assertDatabaseCount('fcm_devices', 1);
         $this->assertDatabaseHas('fcm_devices', ['registration_id' => 'browser-a', 'user_id' => $other->id]);
+        $this->assertDatabaseCount('activity_logs', 2);
     }
 
     public function test_admins_cannot_register_for_responder_pushes(): void
@@ -66,6 +73,13 @@ class FirebaseNotificationTest extends TestCase
         $this->deleteJson('/responder/notification-devices', ['registration_id' => 'my-browser'])
             ->assertOk()->assertSessionMissing('fcm_registration_id');
         $this->assertDatabaseMissing('fcm_devices', ['registration_id' => 'my-browser']);
+        $this->deleteJson('/responder/notification-devices', ['registration_id' => 'my-browser'])->assertOk();
+        $this->assertDatabaseCount('activity_logs', 2);
+        $this->assertDatabaseHas('activity_logs', [
+            'user_id' => $responder->id,
+            'action' => 'Push Disabled',
+            'description' => 'Removed this browser registration for incident push notifications.',
+        ]);
     }
 
     public function test_logout_removes_only_the_current_browsers_registration(): void
@@ -186,6 +200,8 @@ class FirebaseNotificationTest extends TestCase
             'incident_type' => $type->id,
             'reporter_type' => 'student',
             'description' => 'A student requested medical assistance.',
+            'latitude' => 10.3920483,
+            'longitude' => 124.9799425,
         ]);
     }
 }

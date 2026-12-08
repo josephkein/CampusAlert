@@ -4,10 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\auth\SessionController;
 use App\Http\Controllers\IncidentController;
 use App\Http\Controllers\LocationController;
-use App\Http\Controllers\ReporterController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\IncidentTypeController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ActivityLogController;
 
 // Public information pages are available before sign-in and report submission.
 Route::view('/privacy-policy', 'privacy-policy')->name('privacy-policy');
@@ -33,9 +33,7 @@ Route::middleware(['auth', 'role:responder'])->group(function (){
         ]);
     })->name('responder.dashboard');
 
-    Route::get('/responder/active-incidents', function(){
-        return view('responder.active-incidents');
-    })->name('responder.active-incidents');
+    Route::get('/responder/active-incidents', [IncidentController::class, 'index'])->name('responder.active-incidents');
 
     Route::get('/responder/incident-history', [IncidentController::class, 'incidentHistory'])->name('responder.incident-history');
 
@@ -59,9 +57,6 @@ Route::middleware(['auth', 'role:responder'])->group(function (){
     Route::patch('/responder/profile/{id}', [UserController::class, 'editProfile'])->name('responder.profile.update');
     Route::patch('/responder/profile/{id}/password', [UserController::class, 'changePassword'])->middleware('throttle:6,1')->name('responder.profile.password');
 
-
-    Route::get('/responder/active-incidents/data', [IncidentController::class, 'index'])->name('responder.active-incidents.data');
-
     Route::get('/responder/active-incidents/{id}', [IncidentController::class, 'show'])->name('responder.incident-details');
     Route::patch('/responder/active-incidents/{id}/status', [IncidentController::class, 'updateStatus'])->name('responder.incident-status');
 
@@ -71,37 +66,39 @@ Route::middleware(['auth', 'role:responder'])->group(function (){
 Route::middleware(['auth', 'role:admin'])->group(function (){
 
     Route::get('/admin/dashboard', function(){
-        return view('admin.dashboard');
+        return view('admin.dashboard', [
+            'incident' => (new IncidentController())->adminDashboard()
+        ]);
     })->name('admin.dashboard');
 
-    Route::get('/admin/all-incidents', function(){
-        return view('admin.all-incidents');
-    })->name('admin.all-incidents');
+    Route::get('/admin/all-incidents', [IncidentController::class, 'allIncidents'])->name('admin.all-incidents');
+    Route::get('/admin/all-incidents/{id}', [IncidentController::class, 'adminIncidentDetails'])->name('admin.incident-details');
+    Route::patch('/admin/all-incidents/{id}/reassign', [IncidentController::class, 'reassign'])->name('admin.incident-reassign');
 
-    Route::get('/admin/manage-responders', function(){
-        return view('admin.responder-management');
-    })->name('admin.manage-responders');
+    Route::get('/admin/users', [UserController::class, 'index'])->name('admin.users');
+    Route::post('/admin/users', [UserController::class, 'store'])->name('admin.users.store');
+    Route::patch('/admin/users/{user}', [UserController::class, 'update'])->name('admin.users.update');
+    Route::delete('/admin/users/{user}', [UserController::class, 'destroy'])->name('admin.users.destroy');
 
-    Route::get('/admin/incident-types', function(){
-        return view('admin.incident-types');
-    })->name('admin.incident-types');
+    Route::get('/admin/incident-types', [IncidentTypeController::class, 'adminIndex'])->name('admin.incident-types');
+    Route::post('/admin/incident-types', [IncidentTypeController::class, 'store'])->name('admin.incident-types.store');
+    Route::patch('/admin/incident-types/{incidentType}', [IncidentTypeController::class, 'update'])->name('admin.incident-types.update');
 
-    Route::get('/admin/locations', function(){
-        return view('admin.locations');
-    })->name('admin.locations');
+    Route::get('/admin/locations', [LocationController::class, 'adminIndex'])->name('admin.locations');
+    Route::post('/admin/locations', [LocationController::class, 'store'])->name('admin.locations.store');
+    Route::patch('/admin/locations/{location}', [LocationController::class, 'update'])->name('admin.locations.update');
 
-    Route::get('/admin/activity-logs', function(){
-        return view('admin.activity-logs');
-    })->name('admin.activity-logs');
+    Route::get('/admin/activity-logs', [ActivityLogController::class, 'index'])->name('admin.activity-logs');
 
-    Route::get('/admin/profile', function(){
-        return view('admin.profile');
-    })->name('admin.profile');
+    Route::get('/admin/profile/{id}', [UserController::class, 'adminProfile'])->name('admin.profile');
+    Route::patch('/admin/profile/{id}', [UserController::class, 'editProfile'])->name('admin.profile.update');
+    Route::patch('/admin/profile/{id}/password', [UserController::class, 'changePassword'])
+        ->middleware('throttle:6,1')->name('admin.profile.password');
 
 });
 
 
-Route::post('/incident', [IncidentController::class, 'store']);
+Route::post('/incident', [IncidentController::class, 'store'])->middleware('throttle:5,1');
 
 
 Route::get('/locations', [LocationController::class, 'index']);

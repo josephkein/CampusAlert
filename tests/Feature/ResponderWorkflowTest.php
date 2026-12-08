@@ -38,9 +38,16 @@ class ResponderWorkflowTest extends TestCase
             'incident_type' => $type->id,
             'reporter_type' => 'student',
             'description' => 'A student requested medical assistance.',
+            'latitude' => 10.3920483,
+            'longitude' => 124.9799425,
         ])->assertOk()->assertJsonPath('success', true);
 
         $incident = Incident::firstOrFail();
+        $this->assertDatabaseHas('activity_logs', [
+            'user_id' => null,
+            'action' => 'Submitted Incident',
+            'description' => 'A public reporter submitted an incident.',
+        ]);
         $this->assertDatabaseCount('notifications', 2);
         $this->assertDatabaseHas('notifications', ['incident_id' => $incident->id, 'user_id' => $this->responder->id, 'is_read' => false]);
         $this->assertDatabaseHas('notifications', ['incident_id' => $incident->id, 'user_id' => $this->otherResponder->id, 'is_read' => false]);
@@ -61,8 +68,13 @@ class ResponderWorkflowTest extends TestCase
         });
 
         try {
-            $this->postJson('/incident', ['incident_type' => $type->id, 'reporter_type' => 'student', 'description' => 'A new report.'])
-                ->assertOk()->assertJsonPath('success', false);
+            $this->postJson('/incident', [
+                'incident_type' => $type->id,
+                'reporter_type' => 'student',
+                'description' => 'A new report.',
+                'latitude' => 10.3920483,
+                'longitude' => 124.9799425,
+            ])->assertStatus(500)->assertJsonPath('success', false);
         } finally {
             Notification::flushEventListeners();
         }
@@ -71,6 +83,7 @@ class ResponderWorkflowTest extends TestCase
         $this->assertDatabaseCount('reporters', 0);
         $this->assertDatabaseCount('incident_status_logs', 0);
         $this->assertDatabaseCount('notifications', 0);
+        $this->assertDatabaseCount('activity_logs', 0);
     }
 
     public function test_responder_can_accept_respond_and_resolve_with_a_saved_timeline(): void
@@ -89,9 +102,17 @@ class ResponderWorkflowTest extends TestCase
 
         $this->assertSame(['reported', 'accepted', 'responding', 'resolved'], $incident->statusLogs()->orderBy('id')->pluck('status')->all());
         $this->assertSame(3, $incident->statusLogs()->where('user_id', $this->responder->id)->count());
+        foreach (['accepted' => 'Incident Accepted', 'responding' => 'Response Started', 'resolved' => 'Incident Resolved'] as $status => $action) {
+            $this->assertDatabaseHas('activity_logs', [
+                'user_id' => $this->responder->id,
+                'action' => $action,
+                'description' => 'Marked incident ' . $incident->reference_code . ' as ' . $status . '.',
+            ]);
+        }
+        $this->assertDatabaseCount('activity_logs', 3);
         $this->get($url)->assertRedirect(route('responder.incident-history-details', $incident->id));
         $this->get(route('responder.incident-history-details', $incident->id))->assertOk()->assertSee('Responder User');
-        $this->getJson('/responder/active-incidents/data')->assertJsonPath('incidents.total', 0);
+        $this->getJson('/responder/active-incidents')->assertJsonPath('incidents.total', 0);
         $this->getJson('/responder/incident-history')->assertJsonPath('incidents.total', 1);
 
         $counts = (new IncidentController())->getIncidentCount();
@@ -114,6 +135,8 @@ class ResponderWorkflowTest extends TestCase
         $this->actingAs($this->responder)->patchJson($url . '/status', ['status' => 'responding'])->assertOk();
         $this->actingAs($this->otherResponder)->patchJson($url . '/status', ['status' => 'resolved'])->assertForbidden();
         $this->assertSame('responding', $incident->fresh()->latestStatusLogs->status);
+        $this->assertDatabaseCount('activity_logs', 2);
+        $this->assertDatabaseMissing('activity_logs', ['user_id' => $this->otherResponder->id]);
     }
 
     public function test_cancel_and_invalid_close_reported_incidents_and_terminal_states_stay_closed(): void
@@ -128,10 +151,16 @@ class ResponderWorkflowTest extends TestCase
             $this->patchJson($url, ['status' => 'accepted'])->assertStatus(409);
             $this->assertSame(2, $incident->statusLogs()->count());
             $this->assertSame($status, $incident->fresh()->latestStatusLogs->status);
+            $this->assertDatabaseHas('activity_logs', [
+                'user_id' => $this->responder->id,
+                'action' => $status === 'cancelled' ? 'Incident Cancelled' : 'Incident Invalidated',
+                'description' => 'Marked incident ' . $incident->reference_code . ' as ' . $status . '.',
+            ]);
         }
 
         $this->patchJson('/responder/active-incidents/99999/status', ['status' => 'accepted'])->assertNotFound();
         $this->patchJson('/responder/active-incidents/1/status', ['status' => 'invented'])->assertUnprocessable();
+        $this->assertDatabaseCount('activity_logs', 2);
     }
 
     public function test_password_change_verifies_current_password_and_saves_a_login_ready_hash(): void
@@ -153,6 +182,12 @@ class ResponderWorkflowTest extends TestCase
         $this->assertFalse(Hash::check('old-password', $hash));
         $this->assertNotSame('new-password-123', $hash);
         $this->assertNotEmpty($this->responder->fresh()->remember_token);
+        $this->assertDatabaseHas('activity_logs', [
+            'user_id' => $this->responder->id,
+            'action' => 'Password Changed',
+            'description' => 'Changed their password.',
+        ]);
+        $this->assertDatabaseCount('activity_logs', 1);
     }
 
     public function test_invalid_password_requests_and_other_users_profiles_are_rejected(): void
@@ -170,6 +205,7 @@ class ResponderWorkflowTest extends TestCase
         $this->get('/responder/profile/' . $this->otherResponder->id)->assertForbidden();
         $this->assertTrue(Hash::check('old-password', $this->responder->fresh()->password));
         $this->assertTrue(Hash::check('old-password', $this->otherResponder->fresh()->password));
+        $this->assertDatabaseCount('activity_logs', 0);
     }
 
     public function test_notifications_are_scoped_paginated_and_filtered_with_real_incident_details(): void
@@ -205,6 +241,12 @@ class ResponderWorkflowTest extends TestCase
         $this->patchJson('/responder/notifications/' . $other->id . '/read')->assertNotFound();
         $this->assertTrue($mine->fresh()->is_read);
         $this->assertFalse($other->fresh()->is_read);
+        $this->assertDatabaseCount('activity_logs', 1);
+        $this->assertDatabaseHas('activity_logs', [
+            'user_id' => $this->responder->id,
+            'action' => 'Notification Read',
+            'description' => 'Marked notification #' . $mine->id . ' as read.',
+        ]);
     }
 
     public function test_mark_all_and_delete_only_affect_the_logged_in_users_notifications(): void
@@ -222,6 +264,17 @@ class ResponderWorkflowTest extends TestCase
         $this->deleteJson('/responder/notifications/' . $other->id)->assertNotFound();
         $this->assertDatabaseMissing('notifications', ['id' => $mine->id]);
         $this->assertDatabaseHas('incidents', ['id' => $incident->id]);
+        $this->assertDatabaseCount('activity_logs', 2);
+        $this->assertDatabaseHas('activity_logs', [
+            'user_id' => $this->responder->id,
+            'action' => 'Notifications Read',
+            'description' => 'Marked all unread notifications as read (2 total).',
+        ]);
+        $this->assertDatabaseHas('activity_logs', [
+            'user_id' => $this->responder->id,
+            'action' => 'Notification Deleted',
+            'description' => 'Deleted notification #' . $mine->id . '.',
+        ]);
     }
 
     public function test_new_endpoints_require_a_responder_session(): void

@@ -19,7 +19,9 @@ class IncidentSeeder extends Seeder
     {
 
 
-        DB::transaction(function () {
+        DB::beginTransaction();
+
+        try{
             $reporter = Reporter::firstOrCreate(
                 [
                     'first_name' => 'Demo',
@@ -152,6 +154,12 @@ class IncidentSeeder extends Seeder
                     $log->save();
                 }
             }
-        });
+
+            DB::commit();
+        }
+        catch (\Exception $e){
+            DB::rollBack();
+            throw $e;
+        }
     }
 }

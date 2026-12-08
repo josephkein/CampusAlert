@@ -33,9 +33,9 @@ Respond
 Resolve
 ```
 
-Incidents can include their category, location, description, reporter details, and an optional photo. Reporters can look up an incident using its reference code.
+Incidents can include their category, location, description, reporter details, and an optional photo. The success message displays the reference code and a tracking link. Reports require a description and either a predefined location or a valid map pin; names, contact details, and photos remain optional. Report submission is limited to five attempts per minute per visitor key. Reporters can look up an incident using its reference code.
 
-Public reporting and responder features have backend implementations. Admin pages currently provide a UI with hardcoded data; their management backend is still planned. This is a project/demo application under development.
+Public reporting, tracking, responder workflows, and the planned admin management features have backend implementations. Admin dashboards and charts use database data, and the activity-log viewer supports filters and pagination. This is a project/demo application that still needs final deployment and device verification.
 
 ---
 
@@ -58,6 +58,11 @@ Public reporting and responder features have backend implementations. Admin page
 * In-page notification toasts and background system notifications on supported browsers
 * Fetch-based interactions and responsive Blade/Tailwind layouts
 * Public Privacy Policy and Terms of Use pages, linked from login and report submission
+* Database-backed activity recording with an optional acting user, short action label, description, and timestamps
+* Database-backed admin dashboard with a Chart.js daily report chart
+* Admin incident list/details and user, incident-type, and location management
+* Admin activity-log viewer with filters and pagination
+* Admin profile editing and password changes
 
 ---
 
@@ -140,6 +145,7 @@ They can:
 * Resolve incidents
 * Cancel or mark a reported incident as invalid
 * Search and filter active incidents and history
+* Filter active incidents by All active incidents, Assigned to me, or Unassigned
 * View incident history and status timelines
 * Manage their saved notifications and enable browser push alerts
 * Edit their profile and change their password
@@ -150,13 +156,34 @@ Admins can log in and access role-protected pages for:
 
 * Dashboard
 * All incidents
-* Responder management
+* Users management (responders and administrators)
 * Incident types
 * Locations
 * Activity logs
 * Profile
 
-These pages currently use hardcoded data. Their management controls are UI placeholders; database-backed admin actions and general system activity logging are still planned.
+These pages use database data. Administrators can add, edit, and delete users, replace account passwords, add/edit incident types and locations, view location maps, review activity logs, and edit their own profile and password. The dashboard displays current totals, recent records, status distribution, and daily report counts.
+
+Admins can reassign Accepted or Responding incidents from All incidents → View. The modal excludes the current responder and administrator accounts and requires a reason of up to 140 characters. Reassignment appends a status log with the same status and the new responder's user ID; older logs and their normal timeline labels remain unchanged. The latest status log controls ownership and the Assigned to me filter. An activity log records the acting admin, incident reference, previous/new responder IDs, and reason. Both writes share a transaction, and stale forms are rejected. This uses the existing tables and does not create or send notifications.
+
+### Activity Logging
+
+Implemented controller actions explicitly create records in `activity_logs` using the `ActivityLog` model. Current recording covers:
+
+* Successful logins and logouts
+* Public incident submissions and responder status changes
+* Profile updates and password changes
+* Marking notifications as read, marking all unread notifications as read, and deleting notifications
+* Registering or removing a browser for push notifications
+* User management, incident-type creation/updates, and location creation/updates
+
+Each record contains a nullable `user_id`, a short `action` such as `Logged In` or `Incident Accepted`, an optional `description`, and timestamps. Public incident submissions use a null user ID because reporters do not sign in. Passwords and browser registration identifiers are not included in log descriptions.
+
+Unchanged profile saves, already-read notifications, and unchanged browser registrations do not produce duplicate activity records. Read-only page requests are not logged. Operations wrapped in database transactions save their data changes and activity records together, rolling back both if the transaction fails.
+
+Activity logs record system actions. Incident status logs remain separate and continue to provide each incident's response timeline and current status.
+
+`ActivityLogController::index()` retrieves logs with their related users. The admin Activity logs page fetches these records and supports role/date filters and pagination. Public submissions display Guest Reporter; staff records whose users are unavailable display User unavailable.
 
 ---
 
@@ -190,7 +217,7 @@ Reporter submits incident
         ↓
 Laravel saves the reporter, incident, and initial status log
         ↓
-Laravel creates an unread notification for each responder
+Laravel creates unread responder notifications and an activity log
         ↓
 The database transaction commits
         ↓
@@ -219,6 +246,7 @@ Incident Types ─< Incidents
 Locations ──────< Incidents
 Users ──────────< Notifications >────── Incidents
 Users ──────────< FCM Devices
+Users ──────────< Activity Logs
 ```
 
 `<` and `>` mark the many side of a relationship. Location is optional when a report uses coordinates. Public submissions create the initial status log without an acting user.
@@ -233,6 +261,9 @@ Users ──────────< FCM Devices
 | Incident Status Logs | Status changes, acting users, and timestamps |
 | Notifications | Per-user incident alerts and their read/unread state |
 | FCM Devices | Browser registration identifiers associated with users |
+| Activity Logs | Optional acting user, short action label, description, and timestamps for recorded system actions |
+
+Each user can have many activity logs through `User::activityLogs()`. Each log can reference its acting user through `ActivityLog::user()`; public submissions have no authenticated acting user.
 
 The `incidents` table has no current-status column. `Incident::latestStatusLogs()` uses `latestOfMany()` to retrieve the newest related log by its primary key. That log determines whether an incident appears in the active list or history.
 
@@ -362,16 +393,19 @@ Then run:
 php artisan migrate --seed
 ```
 
-`DatabaseSeeder` currently runs `UserSeeder`, `LocationSeeder`, and `IncidentTypeSeeder`. It does not run the incident or notification seeders automatically. The seeded accounts are demonstration accounts defined in `database/seeders/UserSeeder.php`; use test data with them.
+`DatabaseSeeder` currently runs `UserSeeder`, `LocationSeeder`, and `IncidentTypeSeeder`. It does not run the incident, notification, or activity seeders automatically. The seeded accounts are demonstration accounts defined in `database/seeders/UserSeeder.php`; use test data with them.
 
 For additional local demo data, after the initial migration and seeding:
 
 ```bash
 php artisan db:seed --class=IncidentSeeder
 php artisan db:seed --class=NotificationSeeder
+php artisan db:seed --class=ActivitySeeder
 ```
 
 `NotificationSeeder` creates unread notifications for currently Reported incidents for user ID `1`, the responder created first by the demo user seeder. These seeders populate database data; they do not send live FCM alerts.
+
+`ActivitySeeder` inserts sample activity records using existing admin and responder accounts, plus a public submission with no acting user. These are demonstration records and do not represent actual actions performed by their named accounts. Running this seeder again inserts another set of samples. Actual activity recording runs from the implemented controller actions without needing this seeder.
 
 ### Uploaded photos
 
@@ -498,7 +532,7 @@ php artisan test
 Run the browser-notification logic tests using Node's test runner:
 
 ```bash
-node --test tests/js/push-notification.test.mjs
+node --test tests/js/push-notification.test.mjs tests/js/admin-filters.test.mjs tests/js/incident-reassignment.test.mjs
 ```
 
 Check that frontend assets compile:
@@ -507,7 +541,7 @@ Check that frontend assets compile:
 npm run build
 ```
 
-The tests cover responder actions, notification ownership, password changes, filters, history access, public legal pages, and push-notification logic. Firebase requests are faked in backend tests, and the JavaScript tests use browser mocks. Actual system notification delivery and mobile layouts need manual checks on the intended devices; see the [notification verification steps](docs/firebase-notifications.md#verification).
+The tests cover responder actions, notification ownership, password changes, filters, history access, public legal pages, push-notification logic, activity recording, transaction rollback on activity-log failures, and admin incident-detail access. Firebase requests are faked in backend tests, and the JavaScript tests use browser mocks. Actual system notification delivery and mobile layouts need manual checks on the intended devices; see the [notification verification steps](docs/firebase-notifications.md#verification).
 
 ---
 
@@ -526,10 +560,13 @@ Checked items have implementations in this repository; they do not indicate that
 * [x] Responder profile editing and password changes
 * [x] Responsive layouts for public and responder pages
 * [x] Public Privacy Policy and Terms of Use pages
-* [x] Admin page UI with hardcoded data
-* [ ] Database-backed admin dashboard and incident views
-* [ ] Admin management of responders, incident types, and locations
-* [ ] General system activity logging and admin profile backend
+* [x] Admin management pages with database fetching and add/edit modals
+* [x] Database-backed admin dashboard summary counts and incident list/detail views
+* [x] Activity-log recording for implemented controller actions
+* [x] Database-backed admin dashboard charts and recent-record widgets
+* [x] Admin user, incident-type, and location management
+* [x] Admin activity-log viewer, filters, and pagination
+* [x] Admin profile backend
 * [ ] Resolution notes
 * [ ] Responder availability status
 * [ ] Response-time analytics

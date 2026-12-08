@@ -23,14 +23,15 @@ class IncidentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'description' => ['nullable', 'string'],
-            'reporter_type' => ['nullable', 'string', 'in:student,employee,visitor'],
+            'description' => ['required', 'string', 'max:255'],
+            'reporter_type' => ['required', 'string', 'in:student,employee,visitor'],
             'first_name' => ['nullable', 'string', 'max:255'],
             'last_name' => ['nullable', 'string', 'max:255'],
             'incident_type' => ['required', 'integer', 'exists:incident_types,id'],
-            'contact_number' => ['nullable', 'string'],
-            'latitude' => ['nullable', 'numeric'],
-            'longitude' => ['nullable', 'numeric'],
+            'contact_number' => ['nullable', 'string', 'max:255'],
+            'locations' => ['nullable', 'integer', 'exists:locations,id'],
+            'latitude' => ['nullable', 'required_without:locations', 'required_with:longitude', 'numeric', 'between:-90,90'],
+            'longitude' => ['nullable', 'required_without:locations', 'required_with:latitude', 'numeric', 'between:-180,180'],
             'photo' => ['nullable', 'image', 'mimes:jpeg,png,jpg', 'max:2048'],
         ];
     }

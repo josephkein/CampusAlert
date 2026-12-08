@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use App\Models\Notification;
 use Illuminate\Support\Facades\Auth;
 use App\Models\FcmDevice;
+use App\Models\ActivityLog;
+use Illuminate\Support\Facades\DB;
 
 class NotificationController extends Controller
 {
@@ -52,8 +54,33 @@ class NotificationController extends Controller
         $notif = Notification::where('user_id', Auth::id())->findOrFail($id);
 
         if (!$notif->is_read){
-            $notif->is_read = true;
-            $notif->save();
+            DB::beginTransaction();
+
+            try{
+                // Only log the request that actually changes the unread notification.
+                $updated = Notification::where('id', $notif->id)
+                    ->where('user_id', Auth::id())->where('is_read', false)
+                    ->update(['is_read' => true]);
+
+                if ($updated > 0){
+                    ActivityLog::create([
+                        'user_id' => Auth::id(),
+                        'action' => 'Notification Read',
+                        'description' => 'Marked notification #' . $notif->id . ' as read.',
+                    ]);
+                }
+
+                DB::commit();
+            }
+            catch (\Exception $e){
+                DB::rollBack();
+                report($e);
+
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Failed to mark notification as read.',
+                ], 500);
+            }
         }
 
         return response()->json([
@@ -63,18 +90,64 @@ class NotificationController extends Controller
         ]);
     }
     public function markAllRead(){
-        $update = Notification::where('user_id', Auth::id())->where('is_read', false)->update(['is_read' => true]);
+        DB::beginTransaction();
+
+        try{
+            $updated = Notification::where('user_id', Auth::id())->where('is_read', false)
+                ->update(['is_read' => true]);
+
+            if ($updated > 0){
+                ActivityLog::create([
+                    'user_id' => Auth::id(),
+                    'action' => 'Notifications Read',
+                    'description' => 'Marked all unread notifications as read (' . $updated . ' total).',
+                ]);
+            }
+
+            DB::commit();
+        }
+        catch (\Exception $e){
+            DB::rollBack();
+            report($e);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to mark all notifications as read.',
+            ], 500);
+        }
 
         return response()->json([
             'success' => true,
             'message' => 'All notifications marked as read.',
-            'updated' => $update,
+            'updated' => $updated,
         ]);
     }
 
     public function delete($id){
         $notif = Notification::where('user_id', Auth::id())->findOrFail($id);
-        $notif->delete();
+
+        DB::beginTransaction();
+
+        try{
+            $notif->delete();
+
+            ActivityLog::create([
+                'user_id' => Auth::id(),
+                'action' => 'Notification Deleted',
+                'description' => 'Deleted notification #' . $notif->id . '.',
+            ]);
+
+            DB::commit();
+        }
+        catch (\Exception $e){
+            DB::rollBack();
+            report($e);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to delete notification.',
+            ], 500);
+        }
 
         return response()->json([
             'success' => true,
@@ -89,10 +162,34 @@ class NotificationController extends Controller
             'registration_id' => ['required', 'string', 'max:255'],
         ]);
 
-        FcmDevice::updateOrCreate(
-            ['registration_id' => $validated['registration_id']],
-            ['user_id' => Auth::id()]
-        );
+        DB::beginTransaction();
+
+        try{
+            $device = FcmDevice::updateOrCreate(
+                ['registration_id' => $validated['registration_id']],
+                ['user_id' => Auth::id()]
+            );
+
+            // Registration refreshes on every page, so skip unchanged registrations.
+            if ($device->wasRecentlyCreated || $device->wasChanged('user_id')){
+                ActivityLog::create([
+                    'user_id' => Auth::id(),
+                    'action' => 'Push Enabled',
+                    'description' => 'Registered this browser for incident push notifications.',
+                ]);
+            }
+
+            DB::commit();
+        }
+        catch (\Exception $e){
+            DB::rollBack();
+            report($e);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to register browser.',
+            ], 500);
+        }
 
         // Remember this browser so logout removes only its registration.
         $request->session()->put('fcm_registration_id', $validated['registration_id']);
@@ -109,9 +206,32 @@ class NotificationController extends Controller
             'registration_id' => ['required', 'string', 'max:255'],
         ]);
 
-        FcmDevice::where('user_id', Auth::id())
-            ->where('registration_id', $validated['registration_id'])
-            ->delete();
+        DB::beginTransaction();
+
+        try{
+            $removed = FcmDevice::where('user_id', Auth::id())
+                ->where('registration_id', $validated['registration_id'])
+                ->delete();
+
+            if ($removed > 0){
+                ActivityLog::create([
+                    'user_id' => Auth::id(),
+                    'action' => 'Push Disabled',
+                    'description' => 'Removed this browser registration for incident push notifications.',
+                ]);
+            }
+
+            DB::commit();
+        }
+        catch (\Exception $e){
+            DB::rollBack();
+            report($e);
+
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to remove browser registration.',
+            ], 500);
+        }
 
         if ($request->session()->get('fcm_registration_id') === $validated['registration_id']){
             $request->session()->forget('fcm_registration_id');

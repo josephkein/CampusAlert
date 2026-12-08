@@ -123,18 +123,18 @@
                                 
                             <li class="flex flex-wrap items-center gap-4 px-5 py-5 transition hover:bg-[#fffaf4] sm:px-6">
                                 <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#fff0e8] text-lg text-[#cb6e45]">
-                                    @if($latestIncident->incidentType->name == 'Medical emergency')
+                                    @if($latestIncident->incidentType?->name == 'Medical Emergency')
                                         <i class="fa-solid fa-kit-medical" aria-hidden="true"></i>
-                                    @elseif($latestIncident->incidentType->name == 'Safety concern')
+                                    @elseif($latestIncident->incidentType?->name == 'Safety or Security Concern')
                                         <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
-                                    @elseif($latestIncident->incidentType->name == 'Property damage')
+                                    @elseif($latestIncident->incidentType?->name == 'Property Damage')
                                         <i class="fa-solid fa-building-circle-exclamation" aria-hidden="true"></i>
                                     @else
                                         <i class="fa-solid fa-flag" aria-hidden="true"></i>
                                     @endif
                                 </span>
                                 <div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-2"><h3 class="font-bold text-[#252a3d]">{{ $latestIncident->incidentType->name ?? 'Unknown Incident Type' }}</h3><span class="text-xs text-[#8c93aa]">{{ $latestIncident->reference_code }}</span></div><p class="mt-1 text-sm text-[#697087]"><i class="fa-solid fa-location-dot mr-1 text-[#9ca4bc]" aria-hidden="true"></i> {{ $latestIncident->location->name ?? 'Unknown Location' }} <span class="mx-1 text-[#c1c5d1]">/</span> {{ $latestIncident->created_at->format('g:i A') }}</p></div>
-                                <span class="rounded-full bg-[#fff0e8] px-3 py-1.5 text-xs font-bold text-[#b45f39]">Reported</span>
+                                <span class="rounded-full bg-[#fff0e8] px-3 py-1.5 text-xs font-bold text-[#b45f39]">{{ ucfirst($latestIncident->latestStatusLogs?->status ?? 'Unknown') }}</span>
                             </li>
 
                             @endforeach

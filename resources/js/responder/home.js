@@ -219,6 +219,7 @@ if (document.querySelector('#home')){
 
     imagePath.addEventListener('change', function(e){
         imageName.textContent = imagePath.files[0]?.name ?? defaultImageName;
+        imageName.title = imageName.textContent;
     });
 
     // Lambda function to handle form submission
@@ -278,6 +279,10 @@ if (document.querySelector('#home')){
                 return;
             }
 
+            if (response.status === 429) {
+                throw new Error('Too many report submissions. Please wait a minute before trying again.');
+            }
+
             if (!response.ok) {
                 throw new Error(data.message || 'Unable to submit your report. Please try again.');
             }
@@ -309,6 +314,14 @@ if (document.querySelector('#home')){
 
     function validateIncidentInputs(data) {
         let isValid = true;
+
+        if (!data.description.trim()) {
+            description.classList.add('border', 'border-red-500');
+            isValid = false;
+        }
+        else{
+            description.classList.remove('border-red-500');
+        }
 
         if (!data.incident_type) {
             incidentType.classList.add('border', 'border-red-500');
@@ -361,6 +374,7 @@ if (document.querySelector('#home')){
             console.log('Handler 3: Incident Reported Successfully');
             incidentForm.reset();
             imageName.textContent = defaultImageName;
+            imageName.removeAttribute('title');
             document.querySelector('#map').classList.add('hidden');
             document.querySelector('#currentLocationBtn').classList.add('hidden');
 
@@ -374,11 +388,15 @@ if (document.querySelector('#home')){
             Swal.fire({
                 icon: 'success',
                 title: 'Incident Reported!',
-                text: 'Your incident has been successfully reported.',
-                timer: 1500,
-                showConfirmButton: false
-            }).then(() => {
-                // window.location.href = data.redirect;
+                text: 'Your reference code is ' + data.reference_code + '. Save this code to track your report.',
+                confirmButtonText: 'Track my report',
+                showCancelButton: true,
+                cancelButtonText: 'Close',
+                allowOutsideClick: false,
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = data.tracking_url;
+                }
             });
         }
         else{

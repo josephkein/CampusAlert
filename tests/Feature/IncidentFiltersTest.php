@@ -44,7 +44,7 @@ class IncidentFiltersTest extends TestCase
         }
 
         $pages = [
-            '/responder/active-incidents/data' => ['reported', 'accepted', 'responding'],
+            '/responder/active-incidents' => ['reported', 'accepted', 'responding'],
             '/responder/incident-history' => ['resolved', 'cancelled', 'invalid'],
         ];
 
@@ -65,7 +65,7 @@ class IncidentFiltersTest extends TestCase
     public function test_combined_filters_are_preserved_across_pages_with_consistent_ordering(): void
     {
         $pages = [
-            '/responder/active-incidents/data' => 'accepted',
+            '/responder/active-incidents' => 'accepted',
             '/responder/incident-history' => 'resolved',
         ];
 
@@ -108,7 +108,7 @@ class IncidentFiltersTest extends TestCase
             $this->createIncident($status, $this->fire->id);
         }
 
-        foreach (['/responder/active-incidents/data', '/responder/incident-history'] as $url) {
+        foreach (['/responder/active-incidents', '/responder/incident-history'] as $url) {
             $this->getJson($url . '?' . http_build_query(['incident_type' => $this->fire->id]))
                 ->assertOk()
                 ->assertJsonPath('incidents.total', 1)
@@ -125,7 +125,7 @@ class IncidentFiltersTest extends TestCase
     public function test_invalid_statuses_and_type_ids_are_rejected(): void
     {
         $pages = [
-            '/responder/active-incidents/data' => 'resolved',
+            '/responder/active-incidents' => 'resolved',
             '/responder/incident-history' => 'accepted',
         ];
 

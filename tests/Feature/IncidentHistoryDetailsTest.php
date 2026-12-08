@@ -30,7 +30,7 @@ class IncidentHistoryDetailsTest extends TestCase
                 ->assertSee(ucfirst($status))
                 ->assertSee('No photo attached')
                 ->assertSee('No map coordinates recorded')
-                ->assertSee('Name not provided')
+                ->assertSee('Unknown')
                 ->assertSeeInOrder(['Response timeline', 'Reported', ucfirst($status)])
                 ->assertDontSee('Response actions');
 

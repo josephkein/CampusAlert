@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use App\Http\Requests\LoginRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
+use App\Models\ActivityLog;
 
 class SessionController extends Controller
 {
@@ -38,19 +39,28 @@ class SessionController extends Controller
     public function store(LoginRequest $request)
     {
 
-        $key = "user:" . $request->ip();
+        $email = strtolower(trim($request->input('email')));
+        $key = 'login:' . $email . '|' . $request->ip();
+        $ipKey = 'login-ip:' . $request->ip();
 
-        if (RateLimiter::tooManyAttempts($key, 3)){
+        if (RateLimiter::tooManyAttempts($key, 3) || RateLimiter::tooManyAttempts($ipKey, 30)){
+            $retryAfter = RateLimiter::availableIn($key);
+
+            if (RateLimiter::tooManyAttempts($ipKey, 30)){
+                $retryAfter = max($retryAfter, RateLimiter::availableIn($ipKey));
+            }
+
             return response()->json([
                 'success' => false,
-                'message' => 'Too many request. Try again after ',
-                'retry_after' => RateLimiter::availableIn($key)
+                'message' => 'Too many login attempts. Try again after ',
+                'retry_after' => $retryAfter,
             ], 429);
         }
 
         if (!Auth::attempt($request->validated())){
             // Rate limit add
             RateLimiter::hit($key, 300);
+            RateLimiter::hit($ipKey, 300);
 
              return response()->json([
                 'success' => false,
@@ -59,6 +69,8 @@ class SessionController extends Controller
             
         }
 
+        RateLimiter::clear($key);
+
         $user = Auth::user();
 
         $request->session()->regenerate();
@@ -66,10 +78,23 @@ class SessionController extends Controller
         $redirect = '';
 
         if ($user->role == 'admin'){
+
             $redirect = route('admin.dashboard');
         }
         else{
+
             $redirect = route('responder.dashboard');
+        }
+
+        try {
+            ActivityLog::create([
+                'user_id' => $user->id,
+                'action' => 'Logged In',
+                'description' => 'Logged in to the ' . $user->role . ' dashboard.',
+            ]);
+        }
+        catch (\Exception $e) {
+            report($e);
         }
 
         return response()->json([
@@ -95,10 +120,25 @@ class SessionController extends Controller
                 ->delete();
         }
 
+        $user = Auth::user();
+
         Auth::logout();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
+
+        try {
+            ActivityLog::create([
+                'user_id' => $user->id,
+                'action' => 'Logged Out',
+                'description' => 'Logged out of the system.',
+            ]);
+        }
+        catch (\Exception $e) {
+            report($e);
+        }
+
+       
 
         return redirect('/login');
     }

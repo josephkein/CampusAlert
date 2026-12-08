@@ -119,14 +119,14 @@
                             <div class="mt-5 flex items-center gap-3">
                                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#eef0f8] text-[#606993]"><i class="fa-solid fa-user" aria-hidden="true"></i></span>
                                 <div class="min-w-0">
-                                    <p class="break-words text-sm font-bold text-[#252a3d]">{{ trim(($incident->reporter?->first_name ?? '') . ' ' . ($incident->reporter?->last_name ?? '')) ?: 'Name not provided' }}</p>
-                                    <p class="mt-1 text-xs text-[#697087]">{{ ucfirst($incident->reporter?->reporter_type ?? 'Not recorded') }}</p>
+                                    <p class="break-words text-sm font-bold text-[#252a3d]">{{ trim(($incident->reporter?->first_name ?? '') . ' ' . ($incident->reporter?->last_name ?? '')) ?: 'Unknown' }}</p>
+                                    <p class="mt-1 text-xs text-[#697087]">{{ ucfirst(trim($incident->reporter?->reporter_type ?? '') ?: 'Unknown') }}</p>
                                 </div>
                             </div>
                             <dl class="mt-5 border-t border-[#ece9df] pt-4 text-sm">
                                 <div class="flex flex-wrap items-baseline justify-between gap-2">
                                     <dt class="text-[#697087]">Contact number</dt>
-                                    <dd class="break-words font-semibold text-[#252a3d]">{{ $incident->reporter?->contact_number ?? 'Not provided' }}</dd>
+                                    <dd class="break-words font-semibold text-[#252a3d]">{{ trim($incident->reporter?->contact_number ?? '') ?: 'Unknown' }}</dd>
                                 </div>
                             </dl>
                         </section>

@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use App\Models\Incident;
+use App\Models\Notification;
 use Illuminate\Support\Facades\DB;
 
 class NotificationSeeder extends Seeder
@@ -19,13 +20,12 @@ class NotificationSeeder extends Seeder
         })->get();
 
         foreach ($incidents as $incident) {
-            $exists = DB::table('notifications')
-                ->where('user_id', 1)
+            $exists = Notification::where('user_id', 1)
                 ->where('incident_id', $incident->id)
                 ->exists();
 
             if (!$exists) {
-                DB::table('notifications')->insert([
+                Notification::create([
                     'user_id' => 1,
                     'incident_id' => $incident->id,
                     'is_read' => false,
